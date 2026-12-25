@@ -1,0 +1,10 @@
+{
+  "dockerComposeFile": "../compose.agent.yaml",
+  "service": "agent",
+  "runServices": ["agent"],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "agent",
+  "updateRemoteUserUID": false,
+  "overrideCommand": false,
+  "shutdownAction": "none"
+}
