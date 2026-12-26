@@ -24,3 +24,5 @@ composer test
 
 `composer test` first applies the migrations to the test database. For the development
 database, run `php bin/console doctrine:migrations:migrate`.
+
+This project requires PHP 8.2 or later (`"php": ">=8.2"` in composer.json).
