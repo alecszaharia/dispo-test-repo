@@ -53,6 +53,33 @@ final class TaskControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testTaskCanBeReadById(): void
+    {
+        $task = $this->request('POST', '/tasks', ['title' => 'Write tests', 'authorName' => 'Alex']);
+        self::assertSame($task, $this->request('GET', '/tasks/'.$task['id']));
+        self::assertResponseIsSuccessful();
+        $this->request('POST', '/tasks/'.$task['id'].'/complete');
+        self::assertTrue($this->request('GET', '/tasks/'.$task['id'])['done']);
+    }
+
+    #[DataProvider('unknownIds')]
+    public function testUnknownTaskIdGives404(string $id): void
+    {
+        $this->request('GET', '/tasks/'.$id);
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function unknownIds(): iterable
+    {
+        yield 'unknown' => ['999999'];
+        yield 'letters' => ['abc'];
+        yield 'digit and letter' => ['1a'];
+        yield 'negative' => ['-1'];
+        yield 'decimal' => ['1.5'];
+        yield 'very large' => ['99999999999999999999999999'];
+    }
+
     #[DataProvider('invalidTitles')]
     public function testInvalidTitleIsRefused(string $title): void
     {

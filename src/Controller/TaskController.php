@@ -34,6 +34,12 @@ final readonly class TaskController
         return new JsonResponse($task, 201);
     }
 
+    #[Route('/tasks/{id}', methods: ['GET'], requirements: ['id' => '\d+'])]
+    public function show(Task $task): JsonResponse
+    {
+        return new JsonResponse($task);
+    }
+
     #[Route('/tasks/{id}/complete', methods: ['POST'], requirements: ['id' => '\d+'])]
     public function complete(Task $task): JsonResponse
     {
