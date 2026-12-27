@@ -6,6 +6,7 @@ tasks with a MariaDB database.
 | Request | Result |
 |---|---|
 | `GET /tasks` | All tasks |
+| `GET /tasks?done=true` or `?done=false` | Only completed or only open tasks, ordered by ID. Any other value of `done` gives 400 |
 | `POST /tasks` with `{"title": "...", "authorName": "..."}` | Creates a task |
 | `POST /tasks/{id}/complete` | Marks a task as done |
 
