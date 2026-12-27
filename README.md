@@ -24,3 +24,5 @@ composer test
 
 `composer test` first applies the migrations to the test database. For the development
 database, run `php bin/console doctrine:migrations:migrate`.
+
+Marker: hermes-test-3
