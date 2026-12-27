@@ -6,6 +6,7 @@ tasks with a MariaDB database.
 | Request | Result |
 |---|---|
 | `GET /tasks` | All tasks |
+| `GET /tasks/{id}` | A single task, 404 if it does not exist |
 | `POST /tasks` with `{"title": "...", "authorName": "..."}` | Creates a task |
 | `POST /tasks/{id}/complete` | Marks a task as done |
 
