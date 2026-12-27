@@ -24,3 +24,11 @@ composer test
 
 `composer test` first applies the migrations to the test database. For the development
 database, run `php bin/console doctrine:migrations:migrate`.
+
+## Tests
+
+Run the test suite, which first migrates the test database, with:
+
+```bash
+composer test
+```
