@@ -99,6 +99,30 @@ final class TaskControllerTest extends WebTestCase
         self::assertSame($name, $this->request('GET', '/tasks')[0]['authorName']);
     }
 
+    public function testOuterSpacesAreTrimmedAndInnerSpacesKept(): void
+    {
+        $task = $this->request('POST', '/tasks', ['title' => '  Write  tests  ', 'authorName' => ' Alex ']);
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame('Write  tests', $task['title']);
+        self::assertSame('Alex', $task['authorName']);
+        self::assertSame([$task], $this->request('GET', '/tasks'));
+    }
+
+    public function testLengthLimitsApplyToTrimmedValues(): void
+    {
+        $title = str_repeat('a', 255);
+        $name = str_repeat('b', 128);
+        $task = $this->request('POST', '/tasks', ['title' => " $title ", 'authorName' => " $name "]);
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame($title, $task['title']);
+        self::assertSame($name, $task['authorName']);
+
+        $this->request('POST', '/tasks', ['title' => ' '.str_repeat('a', 256).' ', 'authorName' => 'Alex']);
+        self::assertResponseStatusCodeSame(422);
+        $this->request('POST', '/tasks', ['title' => 'Write tests', 'authorName' => ' '.str_repeat('b', 129).' ']);
+        self::assertResponseStatusCodeSame(422);
+    }
+
     /**
      * @param array<string, mixed>|null $body
      *
