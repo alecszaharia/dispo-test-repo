@@ -5,7 +5,8 @@ tasks with a MariaDB database.
 
 | Request | Result |
 |---|---|
-| `GET /tasks` | All tasks |
+| `GET /tasks` | All tasks, ordered by ID |
+| `GET /tasks?done=true` or `?done=false` | Only done or only open tasks. Any other value gives 400 |
 | `GET /tasks/{id}` | A single task, 404 if it does not exist |
 | `POST /tasks` with `{"title": "...", "authorName": "..."}` | Creates a task |
 | `POST /tasks/{id}/complete` | Marks a task as done |
