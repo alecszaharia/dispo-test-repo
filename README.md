@@ -14,9 +14,9 @@ and may have up to 128 characters. Both are returned for each task.
 
 ## Environment
 
-The environment manager starts the containers in `compose.agent.yaml`. Its agent image
-needs PHP 8.2 or later with the extensions `curl`, `intl`, `mbstring`, `mysql`, `xml`
-and `zip`, and Composer.
+The environment manager starts the containers in `compose.agent.yaml`. It builds the
+container `agent`, in which Claude Code works, from `.devcontainer/Dockerfile`: PHP 8.2 with
+the extensions `curl`, `intl`, `mbstring`, `mysql`, `xml` and `zip`, and Composer.
 
 In the agent container:
 

@@ -1,7 +1,10 @@
 # The containers that the environment manager starts for each job.
 services:
   agent:
-    image: ${AGENT_IMAGE}
+    build:
+      context: .devcontainer
+      args:
+        AGENT_IMAGE: ${AGENT_IMAGE}
     command: ["sleep", "infinity"]
     tmpfs:
       - /tmp
