@@ -12,6 +12,9 @@ final readonly class NewTask
         #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 255)]
         public string $title,
+        #[Assert\NotBlank(normalizer: 'trim')]
+        #[Assert\Length(max: 128)]
+        public string $authorName,
     ) {
     }
 }

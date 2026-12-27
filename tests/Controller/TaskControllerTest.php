@@ -30,16 +30,17 @@ final class TaskControllerTest extends WebTestCase
 
     public function testCreatedTaskIsListed(): void
     {
-        $task = $this->request('POST', '/tasks', ['title' => 'Write tests']);
+        $task = $this->request('POST', '/tasks', ['title' => 'Write tests', 'authorName' => 'Alex']);
         self::assertResponseStatusCodeSame(201);
         self::assertSame('Write tests', $task['title']);
+        self::assertSame('Alex', $task['authorName']);
         self::assertFalse($task['done']);
         self::assertSame([$task], $this->request('GET', '/tasks'));
     }
 
     public function testTaskCanBeCompleted(): void
     {
-        $task = $this->request('POST', '/tasks', ['title' => 'Write tests']);
+        $task = $this->request('POST', '/tasks', ['title' => 'Write tests', 'authorName' => 'Alex']);
         $completed = $this->request('POST', '/tasks/'.$task['id'].'/complete');
         self::assertResponseIsSuccessful();
         self::assertSame(['done' => true] + $task, ['done' => $completed['done']] + $completed);
@@ -55,7 +56,7 @@ final class TaskControllerTest extends WebTestCase
     #[DataProvider('invalidTitles')]
     public function testInvalidTitleIsRefused(string $title): void
     {
-        $this->request('POST', '/tasks', ['title' => $title]);
+        $this->request('POST', '/tasks', ['title' => $title, 'authorName' => 'Alex']);
         self::assertResponseStatusCodeSame(422);
         self::assertSame([], $this->request('GET', '/tasks'));
     }
@@ -66,6 +67,36 @@ final class TaskControllerTest extends WebTestCase
         yield 'empty' => [''];
         yield 'only spaces' => ['   '];
         yield 'too long' => [str_repeat('a', 256)];
+    }
+
+    /** @param array<string, mixed> $body */
+    #[DataProvider('invalidAuthorNames')]
+    public function testInvalidAuthorNameIsRefused(array $body): void
+    {
+        $this->request('POST', '/tasks', ['title' => 'Write tests'] + $body);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSame([], $this->request('GET', '/tasks'));
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function invalidAuthorNames(): iterable
+    {
+        yield 'missing' => [[]];
+        yield 'empty' => [['authorName' => '']];
+        yield 'only spaces' => [['authorName' => '   ']];
+        yield 'too long' => [['authorName' => str_repeat('a', 129)]];
+        yield 'number' => [['authorName' => 123]];
+        yield 'array' => [['authorName' => ['a']]];
+        yield 'null' => [['authorName' => null]];
+    }
+
+    public function testAuthorNameOf128CharactersIsAccepted(): void
+    {
+        $name = str_repeat('a', 128);
+        $task = $this->request('POST', '/tasks', ['title' => 'Write tests', 'authorName' => $name]);
+        self::assertResponseStatusCodeSame(201);
+        self::assertSame($name, $task['authorName']);
+        self::assertSame($name, $this->request('GET', '/tasks')[0]['authorName']);
     }
 
     /**
