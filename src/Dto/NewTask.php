@@ -8,13 +8,17 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class NewTask
 {
-    public function __construct(
-        #[Assert\NotBlank(normalizer: 'trim')]
-        #[Assert\Length(max: 255)]
-        public string $title,
-        #[Assert\NotBlank(normalizer: 'trim')]
-        #[Assert\Length(max: 128)]
-        public string $authorName,
-    ) {
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
+    public string $title;
+
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 128)]
+    public string $authorName;
+
+    public function __construct(string $title, string $authorName)
+    {
+        $this->title = trim($title);
+        $this->authorName = trim($authorName);
     }
 }
