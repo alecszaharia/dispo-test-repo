@@ -9,6 +9,7 @@ use App\Entity\Task;
 use App\Repository\TaskRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -19,9 +20,18 @@ final readonly class TaskController
     }
 
     #[Route('/tasks', methods: ['GET'])]
-    public function list(TaskRepository $tasks): JsonResponse
+    public function list(Request $request, TaskRepository $tasks): JsonResponse
     {
-        return new JsonResponse($tasks->findBy([], ['id' => 'ASC']));
+        $criteria = [];
+        $query = $request->query->all();
+        if (\array_key_exists('done', $query)) {
+            if (!\is_string($query['done']) || !\in_array($query['done'], ['true', 'false'], true)) {
+                return new JsonResponse(['error' => 'Parameter "done" must be "true" or "false".'], 400);
+            }
+            $criteria['done'] = 'true' === $query['done'];
+        }
+
+        return new JsonResponse($tasks->findBy($criteria, ['id' => 'ASC']));
     }
 
     #[Route('/tasks', methods: ['POST'])]

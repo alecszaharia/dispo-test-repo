@@ -150,6 +150,36 @@ final class TaskControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(422);
     }
 
+    public function testListCanBeFilteredByDone(): void
+    {
+        $a = $this->request('POST', '/tasks', ['title' => 'A', 'authorName' => 'Alex']);
+        $b = $this->request('POST', '/tasks', ['title' => 'B', 'authorName' => 'Alex']);
+        $c = $this->request('POST', '/tasks', ['title' => 'C', 'authorName' => 'Alex']);
+        $b = $this->request('POST', '/tasks/'.$b['id'].'/complete');
+
+        self::assertSame([$a, $b, $c], $this->request('GET', '/tasks'));
+        self::assertSame([$b], $this->request('GET', '/tasks?done=true'));
+        self::assertSame([$a, $c], $this->request('GET', '/tasks?done=false'));
+    }
+
+    #[DataProvider('invalidDoneValues')]
+    public function testInvalidDoneFilterIsRefused(string $query): void
+    {
+        $response = $this->request('GET', '/tasks?'.$query);
+        self::assertResponseStatusCodeSame(400);
+        self::assertSame(['error' => 'Parameter "done" must be "true" or "false".'], $response);
+    }
+
+    public static function invalidDoneValues(): iterable
+    {
+        yield 'maybe' => ['done=maybe'];
+        yield 'empty' => ['done='];
+        yield 'one' => ['done=1'];
+        yield 'zero' => ['done=0'];
+        yield 'uppercase' => ['done=TRUE'];
+        yield 'array' => ['done[]=true'];
+    }
+
     /**
      * @param array<string, mixed>|null $body
      *
