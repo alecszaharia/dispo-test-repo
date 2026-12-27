@@ -6,8 +6,11 @@ tasks with a MariaDB database.
 | Request | Result |
 |---|---|
 | `GET /tasks` | All tasks |
-| `POST /tasks` with `{"title": "..."}` | Creates a task |
+| `POST /tasks` with `{"title": "...", "authorName": "..."}` | Creates a task |
 | `POST /tasks/{id}/complete` | Marks a task as done |
+
+`title` is required, up to 255 characters. `authorName` is required, must not be blank
+and may have up to 128 characters. Both are returned for each task.
 
 ## Environment
 

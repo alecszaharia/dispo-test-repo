@@ -21,6 +21,8 @@ class Task implements \JsonSerializable
     public function __construct(
         #[ORM\Column(length: 255)]
         private string $title,
+        #[ORM\Column(length: 128)]
+        private string $authorName,
     ) {
     }
 
@@ -29,9 +31,9 @@ class Task implements \JsonSerializable
         $this->done = true;
     }
 
-    /** @return array{id: ?int, title: string, done: bool} */
+    /** @return array{id: ?int, title: string, authorName: string, done: bool} */
     public function jsonSerialize(): array
     {
-        return ['id' => $this->id, 'title' => $this->title, 'done' => $this->done];
+        return ['id' => $this->id, 'title' => $this->title, 'authorName' => $this->authorName, 'done' => $this->done];
     }
 }

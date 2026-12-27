@@ -27,7 +27,7 @@ final readonly class TaskController
     #[Route('/tasks', methods: ['POST'])]
     public function create(#[MapRequestPayload] NewTask $new): JsonResponse
     {
-        $task = new Task($new->title);
+        $task = new Task($new->title, $new->authorName);
         $this->entityManager->persist($task);
         $this->entityManager->flush();
 
