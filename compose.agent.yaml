@@ -2,7 +2,8 @@
 services:
   agent:
     build:
-      context: .devcontainer
+      context: .
+      dockerfile: agent.Dockerfile
       args:
         AGENT_IMAGE: ${AGENT_IMAGE}
     command: ["sleep", "infinity"]
